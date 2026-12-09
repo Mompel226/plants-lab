@@ -26,6 +26,7 @@
   'use strict';
   var W = global.Widgets;
   var h = W.h, esc = W.esc, mk = W.mk, head = W.head;
+  var markCap = W.cap;     /* a picture's caption: its key words marked afresh (Terms.caption, 9 Dec 2026) */
 
   /* ---------- video: a lesson clip, on demand ---------- */
   function video(spec) {
@@ -39,7 +40,7 @@
     if (wh) { v.width = wh[0]; v.height = wh[1]; }
     v.setAttribute('aria-label', spec.kind || 'Video');
     f.appendChild(v);
-    f.appendChild(h('figcaption', 'media__cap', '<span class="kindtag">' + esc(spec.kind || 'Video') + '</span> ' + mk(spec.cap || '') +
+    f.appendChild(h('figcaption', 'media__cap', '<span class="kindtag">' + esc(spec.kind || 'Video') + '</span> ' + markCap(spec.cap || '') +
       (spec.credit ? (spec.url ? ' <a class="media__credit" href="' + esc(spec.url) + '" target="_blank" rel="noopener">' + esc(spec.credit) + '</a>' : ' <span class="media__credit">' + esc(spec.credit) + '</span>') : '')));
     return f;
   }
@@ -880,7 +881,7 @@
     f.appendChild(frame);
 
     f.appendChild(h('figcaption', 'media__cap',
-      '<span class="kindtag">' + esc(spec.kind || 'Video') + '</span> ' + mk(spec.text || '') +
+      '<span class="kindtag">' + esc(spec.kind || 'Video') + '</span> ' + markCap(spec.text || '') +
       ' <a class="media__credit" href="' + esc(spec.url) + '" target="_blank" rel="noopener">' +
       esc(spec.by || '') + ', on YouTube</a>'));
     return f;
@@ -4881,7 +4882,7 @@
         pic = '<picture><source srcset="assets/photos/' + spec.photo.img + '-900.webp" type="image/webp">' +
               '<img src="assets/photos/' + spec.photo.img + '-900.jpg" alt="' + esc(spec.photo.alt || '') + '" loading="lazy"></picture>';
       }
-      shot.innerHTML = pic + '<figcaption>' + (spec.photo.cap ? mk(spec.photo.cap) + ' · ' : '') +
+      shot.innerHTML = pic + '<figcaption>' + (spec.photo.cap ? markCap(spec.photo.cap) + ' · ' : '') +
         esc(spec.photo.credit || '') + '</figcaption>';
       shot.hidden = true;
       left.appendChild(shot);
@@ -5940,7 +5941,7 @@
     var shell = h('div', 'sph__shell');
     var P = W.picture({ img: spec.img, alt: spec.alt || '' });
     shell.appendChild(P.pic);
-    if (spec.cap) shell.appendChild(h('figcaption', 'sph__cap', W.mk(spec.cap)));
+    if (spec.cap) shell.appendChild(h('figcaption', 'sph__cap', markCap(spec.cap)));
     if (spec.credit) shell.appendChild(h('p', 'sph__credit', esc(spec.credit)));
     box.appendChild(sent); box.appendChild(stub); box.appendChild(park); box.appendChild(shell);
 
@@ -7075,7 +7076,7 @@
              '<text class="lp__group" x="' + (xl - 8).toFixed(1) + '" y="' + (mid + 4.5).toFixed(1) + '" text-anchor="end">' + esc(g[3]) + '</text>';
       }
     });
-    f.innerHTML = s + '</svg><figcaption>' + (spec.cap ? mk(spec.cap) + ' · ' : '') + esc(spec.credit || '') + '</figcaption>';
+    f.innerHTML = s + '</svg><figcaption>' + (spec.cap ? markCap(spec.cap) + ' · ' : '') + esc(spec.credit || '') + '</figcaption>';
     return f;
   }
 
