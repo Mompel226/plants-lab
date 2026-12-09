@@ -1976,8 +1976,10 @@
     var TUBE = 'M70 392 V312 Q70 300 82 300 H574';                 /* the capillary meets the shoot's tube at its centre line */
     var WIDE = 'M574 150 V293';                                     /* the shoot's tube: the same tubing, drawn wide */                 /* the capillary: up out of the beaker, along the scale, into the shoot's tube */
     var RES = 'M420 300 V140';                                      /* the reservoir, joined to it from above; its water stands at 140 */
-    stage.innerHTML = '<svg viewBox="0 0 960 440" class="po__svg" role="img" aria-label="A bubble potometer on a bench: a leafy shoot held in an airtight rubber bung on a clamp stand, its tube joined to a capillary tube that lies along a millimetre scale and dips into a beaker of water at the far end, with an open reservoir and a tap rising from the capillary. A thermometer hangs on the stand; a fan and a lamp stand beyond the shoot.">' +
-      '<rect x="0" y="0" width="960" height="440" fill="#F7F4EC"/>' +
+    /* -6 to 452: "beaker of water" and "clamp stand" (y 434) stand 14 units above the bench's foot and "lamp" (y 30) 18 below its top,
+       not on them (tools/edge-names.mjs, 9 Dec 2026) */
+    stage.innerHTML = '<svg viewBox="0 -6 960 458" class="po__svg" role="img" aria-label="A bubble potometer on a bench: a leafy shoot held in an airtight rubber bung on a clamp stand, its tube joined to a capillary tube that lies along a millimetre scale and dips into a beaker of water at the far end, with an open reservoir and a tap rising from the capillary. A thermometer hangs on the stand; a fan and a lamp stand beyond the shoot.">' +
+      '<rect x="0" y="-6" width="960" height="458" fill="#F7F4EC"/>' +
       '<path d="M0 414 H960" stroke="#C9BFA6" stroke-width="3"/>' +
       /* the fan, on its stand, beyond the shoot */
       '<g class="po__fan"><rect x="795" y="396" width="50" height="10" rx="3" fill="#4A4F55"/><rect x="817" y="206" width="6" height="190" fill="#6B7178"/>' +
@@ -4631,7 +4633,7 @@
     /* A half-flower: the near half cut away, so the carpel is open and the ovules show. Drawn to
        the drawing rules — one outline per part, no shading, ruled labels in a column — and the
        geometry is fixed, because the hotspot question uses the same drawing with the labels off.
-       viewBox 0 0 500 340.
+       viewBox 0 0 500 340 (labelled, 524 x 350 since 9 Dec 2026: room for the right names and the title inside its edge).
 
        Everything is attached to the RECEPTACLE, which is the point of drawing it at all: sepals
        outermost and lowest, then petals, then the ring of stamens, and the carpel in the middle.
@@ -4698,7 +4700,10 @@
       });
       labels += '<text class="fl__title" x="8" y="332">An insect-pollinated flower, cut in half</text>';
     }
-    return '<svg viewBox="0 0 500 340" class="fl__svg" role="img" aria-label="A labelled drawing of an insect-pollinated flower cut in half: sepals and petals attached round the receptacle, a ring of stamens whose filaments rise from the receptacle to two-lobed anthers dusted with pollen, and in the middle the carpel — ovary cut open to show three ovules, style, and a sticky stigma on top">' + back + parts + labels + '</svg>';
+    /* labelled, 524 x 350: the right names ("filament", "nectary") end about 14 units inside the drawing's right edge and the title
+       14 above its foot (they had ended on the edge itself; tools/edge-names.mjs, 9 Dec 2026); the hotspot question's drawing, with
+       no names, keeps 500 x 340, so its regions do not move */
+    return '<svg viewBox="' + (labelled ? '0 0 524 350' : '0 0 500 340') + '" class="fl__svg" role="img" aria-label="A labelled drawing of an insect-pollinated flower cut in half: sepals and petals attached round the receptacle, a ring of stamens whose filaments rise from the receptacle to two-lobed anthers dusted with pollen, and in the middle the carpel — ovary cut open to show three ovules, style, and a sticky stigma on top">' + back + parts + labels + '</svg>';
   }
 
   var PART_INFO = {

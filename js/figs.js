@@ -9,8 +9,11 @@
   var G = '#2C6E36', GL = '#54AC5C', GP = '#C6E2AC', A = '#F5A623', AD = '#B9761A',
       S = '#C9B896', SD = '#8A7346', SOIL = '#E4D9C3', W = '#4E93C9', WL = '#BFD8E8', GREY = '#7A7A7A';
 
+  /* each stamp's frame stands 7 units clear of its drawing all round, so a word at its edge ("shoot", "root", "1") stays 8 px or
+     more inside it (tools/edge-names.mjs, 9 Dec 2026) */
   function svg(vb, body, label) {
-    return '<svg viewBox="' + vb + '" class="minifig__svg" role="img" aria-label="' + label + '">' + body + '</svg>';
+    var v = String(vb).split(/[ ,]+/).map(Number), P = 7;
+    return '<svg viewBox="' + [v[0] - P, v[1] - P, v[2] + 2 * P, v[3] + 2 * P].join(' ') + '" class="minifig__svg" role="img" aria-label="' + label + '">' + body + '</svg>';
   }
   /* a small arrow, from (x1,y1) to (x2,y2) */
   function arr(x1, y1, x2, y2, col, w) {
@@ -214,7 +217,7 @@
       var q = b.pt(tt, uu);
       s += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="1.9" fill="#F0900E"/>';
     }
-    s += '<text x="8" y="14" font-size="11" font-weight="700" fill="' + SD + '">root</text>';
+    s += '<text x="10" y="19" font-size="11" font-weight="700" fill="' + SD + '">root</text>';   /* 8 px or more inside the soil's edge (tools/edge-names.mjs, 9 Dec 2026) */
     s += arr(112, 8, 112, 30, GREY, 2);
     var r1 = b.pt(0.26, 22), r2 = b.pt(0.66, 22);
     s += pin(r1[0], r1[1], 1) + pin(r2[0], r2[1], 2);
